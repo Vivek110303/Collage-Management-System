@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Faculty View</title>
+  <link rel="stylesheet" href="Upload_assignment.css" />
+</head>
+<body>
+  <h1>Uploaded Assignments</h1>
+  <ul id="assignmentList"></ul>
+  <script>
+    fetch('/assignments')
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById('assignmentList');
+        data.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${item.studentName}</strong> - 
+            <a href="/uploads/${item.fileName}" target="_blank">View PDF</a>`;
+          list.appendChild(li);
+        });
+      });
+  </script>
+</body>
+</html>

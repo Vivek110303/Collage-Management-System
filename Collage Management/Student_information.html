@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="Student_information.css">
+    <script>
+        function addStudent() {
+            const name = document.getElementById("name").value;
+            const id = document.getElementById("id").value;
+            const sem = document.getElementById("sem").value;
+            const cgpa = document.getElementById("cgpa").value;
+
+            if (name === "" || id === "" || sem === "" || isNaN(sem) || cgpa === "" || isNaN(cgpa)) {
+                alert("Please fill in all fields with valid information.");
+                return;
+            }
+
+            const student = {
+                name: name,
+                id: id,
+                sem: sem,
+                cgpa: cgpa,
+            };
+
+            let students = JSON.parse(localStorage.getItem("students")) || [];
+            students.push(student);
+            localStorage.setItem("students", JSON.stringify(students));
+
+            displayStudents();
+            clearForm();
+        }
+
+        function displayStudents() {
+            const studentTableBody = document.getElementById("studentTableBody");
+            studentTableBody.innerHTML = "";
+
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+
+            students.forEach((student) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.id}</td>
+                    <td>${student.sem}</td>
+                    <td>${student.cgpa}</td>
+                `;
+                studentTableBody.appendChild(row);
+            });
+        }
+
+        function clearForm() {
+            document.getElementById("name").value = "";
+            document.getElementById("id").value = "";
+            document.getElementById("sem").value = "";
+            document.getElementById("cgpa").value = "";
+        }
+
+        window.onload = displayStudents;
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Student Information System</h1>
+    </header>
+    
+    <section id="student-form">
+        <h2>Enter Student Details</h2>
+        <form id="studentDetailsForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="id">Student ID:</label>
+            <input type="text" id="id" required>
+
+            <label for="sem">Semester:</label>
+            <input type="number" id="sem" required>
+
+            <label for="cgpa">CGPA:</label>
+            <input type="number" id="cgpa" step="0.01" required>
+
+            <button type="button" onclick="addStudent()">Add Student</button>
+        </form>
+    </section>
+
+    <section id="student-list">
+        <h2>Student Records</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Student ID</th>
+                    <th>Semester</th>
+                    <th>CGPA</th>
+                </tr>
+            </thead>
+            <tbody id="studentTableBody">
+                </tbody>
+        </table>
+    </section>
+
+    
+</body>
+</html>

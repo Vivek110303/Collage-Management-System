@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Department Timetable</title>
+  <link rel="stylesheet" href="Uploading_Timetable.css">
+</head>
+<body>
+
+  <h1>Admin Panel - Upload Timetable</h1>
+  <label for="admin-dept">Select Department:</label>
+  <select id="admin-dept">
+    <option value="CSE">CSE</option>
+    <option value="ECE">ECE</option>
+    <option value="ME">ME</option>
+  </select>
+
+  <label for="timetable">Paste Timetable:</label>
+  <textarea id="timetable" rows="6" placeholder="Mon: Math, Tue: Physics..."></textarea>
+
+  <button onclick="uploadTimetable()">Upload Timetable</button>
+
+  <hr>
+
+  <h2>Student Panel - View Timetable</h2>
+  <label for="student-dept">Select Your Department:</label>
+  <select id="student-dept" onchange="showTimetable()">
+    <option value="CSE">CSE</option>
+    <option value="ECE">ECE</option>
+    <option value="ME">ME</option>
+  </select>
+
+  <div class="timetable-display" id="display-area">
+    Select a department to view the timetable.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="../public/images/apple-icon.png">
+  <link rel="icon" type="image/png" href="../public/images/favicon.png">
+  <title>
+    ADANI UNIVERSITY
+  </title>
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <meta name="author" content="Codeconvey" />
+  <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet"><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css'>
+
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+   
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #f8f9fa; /* Light gray background */
+      line-height: 1.6; /* Improved readability */
+      color: #333;
+      overflow-x: hidden; /* Prevent horizontal scroll */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Layout */
+    .g-sidenav-show {
+        display: flex;
+    }
+
+    .sidenav {
+        width: 250px;
+        flex-shrink: 0;
+        background: linear-gradient(to bottom, #4a71e0, #6f8cd5); /* Gradient background */
+        color: #fff;
+        padding: 20px 0;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1); /* Shadow on the right */
+        transition: transform 0.3s ease-in-out; /* Use transform for smoother slide */
+        overflow-y: auto; /* Enable scrolling for long sidebars */
+        position: fixed; /* Keep sidebar fixed */
+        height: 100%;
+        top: 0;
+        left: 0;
+        z-index: 999; /* Ensure it's above main content */
+    }
+
+     /* Adjust main content margin when sidebar is visible on large screens */
+     @media (min-width: 992px) {
+         .main-content {
+             margin-left: 250px; /* Space for the fixed sidebar */
+         }
+         .sidenav {
+            transform: translateX(0); /* Ensure sidebar is visible */
+         }
+     }
+
+
+    .sidenav-header {
+        text-align: center;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidenav-header .navbar-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff; /* Ensure text is white */
+    }
+
+    .sidenav-header .navbar-brand-img {
+        width: 40px;
+        height: auto;
+        margin-right: 10px;
+    }
+
+    .sidenav-header .ms-1 {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .horizontal.dark.mt-0 {
+        display: none; /* Hide the hr */
+    }
+
+    .navbar-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-item {
+        margin-bottom: 8px; /* Slightly less margin */
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 10px 20px;
+        color: rgba(255, 255, 255, 0.8);
+        transition: background-color 0.2s ease, color 0.2s ease;
+        border-radius: 5px;
+        margin: 0 10px;
+        font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+
+     .nav-link.active .icon {
+         background-color: #fff;
+     }
+
+    .nav-link .icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px; /* Slightly larger icon container */
+        height: 35px;
+        margin-right: 15px;
+        border-radius: 8px;
+        background-color: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+     .nav-link.active .icon img {
+         filter: invert(1); /* Simple way to make white icons black on active background */
+     }
+
+    .nav-link .icon img {
+        width: 20px; /* Slightly larger icons */
+        height: 20px;
+        filter: none; /* Ensure icons are their original color by default */
+    }
+
+
+    .main-content {
+        flex-grow: 1;
+        padding: 20px;
+        transition: margin-left 0.3s ease-in-out;
+        position: relative; /* Needed for z-index context */
+        z-index: 10; /* Ensure it's above fixed plugin card when collapsed */
+    }
+
+    /* Navbar */
+    .navbar {
+        background-color: #fff;
+        padding: 10px 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky; /* Make navbar sticky */
+        top: 20px; /* Position below body margin */
+        z-index: 500; /* Ensure it's above other content but below modals */
+    }
+
+    .breadcrumb {
+        list-style: none;
+        display: flex;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb-item {
+        margin-right: 5px;
+    }
+
+    .breadcrumb-item a {
+        color: #666;
+        transition: color 0.2s ease;
+    }
+     .breadcrumb-item a:hover {
+        color: #333;
+     }
+     .breadcrumb-item.active {
+         color: #333;
+         font-weight: bold;
+     }
+     .breadcrumb-item + .breadcrumb-item::before {
+         content: "/\00a0"; /* Add a slash separator */
+         padding-right: 5px;
+         color: #666;
+     }
+
+
+    .navbar h6 {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #555;
+    }
+
+    .navbar-nav.justify-content-end {
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-nav .nav-item {
+        margin-left: 20px;
+        margin-bottom: 0;
+    }
+
+    .navbar-nav .nav-link {
+        padding: 0;
+        margin: 0;
+        color: #555;
+        font-weight: 600;
+        display: flex; /* Use flex for icon/text alignment */
+        align-items: center;
+    }
+    .navbar-nav .nav-link i {
+        margin-right: 5px;
+        font-size: 1rem;
+    }
+    .navbar-nav .nav-link:hover {
+        color: #4a71e0; /* Highlight color on hover */
+    }
+
+
+     /* Responsive Toggle */
+     .d-xl-none {
+         display: none; /* Hidden on large screens by default */
+     }
+
+     .sidenav-toggler-inner {
+         display: flex;
+         flex-direction: column;
+         justify-content: space-between;
+         width: 20px;
+         height: 16px; /* Adjusted height */
+         cursor: pointer;
+     }
+     .sidenav-toggler-line {
+         display: block;
+         width: 100%;
+         height: 2px;
+         background-color: #333;
+         transition: all 0.3s ease;
+     }
+
+     /* Hamburger icon animation */
+     .sidenav-toggler-inner .sidenav-toggler-line:first-child {
+         transform-origin: 0% 50%;
+     }
+     .sidenav-toggler-inner .sidenav-toggler-line:last-child {
+         transform-origin: 0% 50%;
+     }
+     body.sidenav-toggled .sidenav-toggler-inner .sidenav-toggler-line:first-child {
+         transform: rotate(45deg) translate(2px, -1px);
+     }
+      body.sidenav-toggled .sidenav-toggler-inner .sidenav-toggler-line:nth-child(2) {
+          opacity: 0;
+      }
+     body.sidenav-toggled .sidenav-toggler-inner .sidenav-toggler-line:last-child {
+         transform: rotate(-45deg) translate(2px, 1px);
+     }
+
+
+    /* Page Header */
+    .page-header {
+        height: 250px; /* Adjusted height */
+        border-radius: 10px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: -20px; /* Overlap slightly with navbar margin */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .page-header .mask {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #4a71e0; /* Primary color */
+        opacity: 0.7; /* Slightly more opaque */
+    }
+
+    .card.card-body.blur {
+        background-color: rgba(255, 255, 255, 0.9); /* More transparent white */
+        backdrop-filter: blur(12px); /* Stronger blur effect */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        padding: 20px;
+        margin: -70px 20px 20px; /* Position over the header */
+        position: relative;
+        z-index: 1;
+        display: flex; /* Use flexbox for internal layout */
+        align-items: center;
+    }
+
+    .card-body.blur .row {
+        display: flex;
+        align-items: center;
+        width: 100%; /* Ensure row takes full width */
+    }
+
+    .avatar.avatar-xl {
+        width: 90px; /* Larger avatar */
+        height: 90px;
+        border-radius: 12px;
+        background-color: #eee; /* Placeholder for avatar */
+        position: relative;
+        overflow: hidden;
+        margin-right: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+     .avatar.avatar-xl img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+     }
+
+    .card-body.blur .col-auto {
+        flex-shrink: 0; /* Prevent shrinking */
+    }
+    .card-body.blur .col-auto.my-auto {
+        flex-grow: 1; /* Allow text content to grow */
+    }
+
+
+    /* Navigation Pills */
+    .nav-wrapper {
+        margin: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 8px; /* Slightly less padding */
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-pills {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-pills .nav-item {
+        flex-grow: 1;
+        text-align: center;
+        margin: 0 4px; /* Space between pills */
+    }
+     .nav-pills .nav-item:first-child { margin-left: 0; }
+     .nav-pills .nav-item:last-child { margin-right: 0; }
+
+
+    .nav-pills .btn {
+        width: 100%; /* Make button fill the nav item */
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+        padding: 0; /* Remove button padding to let link handle it */
+    }
+     .nav-pills .btn a {
+         display: block;
+         width: 100%;
+         padding: 10px 15px; /* Add padding to the link */
+         border-radius: 7px; /* Slightly smaller border-radius */
+         color: #555;
+         font-weight: 600;
+         transition: background-color 0.2s ease, color 0.2s ease;
+     }
+     .nav-pills .btn-outline-light a {
+         color: #555; /* Default color */
+         border: 1px solid #ddd;
+     }
+     .nav-pills .btn-outline-light a:hover {
+         background-color: #f0f0f0;
+         color: #333;
+     }
+
+    .nav-pills .btn.bg-gradient-default a,
+    .nav-pills .btn.bg-gradient-default.active a {
+        background: linear-gradient(to right, #4a71e0, #6f8cd5); /* Use a gradient */
+        color: #fff;
+        border-color: transparent; /* No border for active */
+    }
+     .nav-pills .btn.bg-gradient-default a:hover {
+         opacity: 0.9;
+         color: #fff; /* Keep text white on hover */
+     }
+
+
+    /* Card Styles */
+    .card {
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+        padding: 20px;
+        border: none; /* Remove default card border */
+    }
+
+    .card-header {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #eee;
+        display: flex; /* Use flex for header layout */
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; /* Allow wrapping on small screens */
+    }
+    .card-header .col-lg-6.col-7 {
+        flex-grow: 1; /* Allow title to take space */
+    }
+
+    .card-header h6 {
+        margin-bottom: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #555;
+    }
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 8px 12px; /* Adjusted padding */
+        margin-top: 10px;
+        max-width: 300px; /* Limit search bar width */
+    }
+
+    .input-group-text {
+        background: none;
+        border: none;
+        padding: 0;
+        margin-right: 10px;
+        color: #888; /* Muted icon color */
+    }
+
+    .form-control {
+        border: none;
+        outline: none;
+        flex-grow: 1;
+        padding: 0; /* Remove padding here, added to input group */
+        font-size: 0.9rem;
+    }
+    .form-control::placeholder {
+        color: #aaa;
+    }
+
+
+    /* Table Styles */
+    .table-responsive {
+        overflow-x: auto; /* Make table scrollable on small screens */
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    .table th,
+    .table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #eee;
+        text-align: left;
+    }
+     .table th {
+         font-size: 0.7rem; /* Smaller font for header */
+         color: #777;
+         text-transform: uppercase;
+         font-weight: 700;
+         padding-top: 8px;
+         padding-bottom: 8px;
+     }
+
+     .table td {
+         font-size: 0.875rem; /* Standard font size */
+         color: #444;
+     }
+
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .align-middle {
+        vertical-align: middle;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+     /* Specific table cell adjustments */
+     .table th[style*="padding-left:20px"],
+     .table td[style*="padding-left:15px"] .d-flex {
+         padding-left: 20px; /* Align first column content */
+     }
+      .table td .d-flex i {
+          margin-right: 10px; /* Space between icon and text */
+      }
+
+     .text-sm { font-size: 0.875rem; }
+     .text-xs { font-size: 0.75rem; }
+     .font-weight-bold { font-weight: 700; }
+     .mb-0 { margin-bottom: 0 !important; } /* Use important to override bootstrap classes if any remain */
+     .mb-3 { margin-bottom: 1rem; } /* Kept original for context, check usage */
+
+
+    .d-flex {
+        display: flex;
+        align-items: center;
+    }
+     .flex-column { flex-direction: column; }
+     .justify-content-center { justify-content: center; } /* Used for vertical centering */
+     .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+     .my-auto { margin-top: auto; margin-bottom: auto; }
+
+
+    .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        transition: opacity 0.2s ease;
+    }
+     .badge:hover {
+         opacity: 0.9;
+     }
+    .bg-gradient-success {
+        background: linear-gradient(to right, #66bb6a, #43a047);
+        color: #fff;
+    }
+
+
+    /* Modal Styles */
+    /* Backdrop */
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 1040; /* Below modal content */
+        display: none; /* Hidden by default */
+    }
+
+    .modal {
+        display: none; /* Hidden by default */
+        position: fixed; /* Stay in place */
+        z-index: 1050; /* Sit on top of backdrop */
+        left: 0;
+        top: 0;
+        width: 100%; /* Full width */
+        height: 100%; /* Full height */
+        overflow-x: hidden; /* Prevent horizontal scroll in modal */
+        overflow-y: auto; /* Enable vertical scroll if content is tall */
+        outline: 0; /* Remove outline */
+    }
+
+    .modal.show {
+        display: block; /* Show the modal */
+    }
+
+    .modal-dialog {
+        position: relative;
+        width: auto;
+        margin: 10px; /* Add some margin */
+        pointer-events: none; /* Allow clicks to pass through dialog to backdrop */
+    }
+     .modal.show .modal-dialog {
+         pointer-events: all; /* Allow clicks on dialog content when shown */
+     }
+
+
+    .modal-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        pointer-events: auto;
+        background-color: #fefefe;
+        background-clip: padding-box;
+        border: 1px solid rgba(0,0,0,.2);
+        border-radius: 10px;
+        outline: 0;
+        box-shadow: 0 5px 15px rgba(0,0,0,.3);
+    }
+     /* Center modal content */
+     .modal-dialog-centered {
+         min-height: calc(100% - (10px * 2)); /* Calc height minus top/bottom margin */
+         display: flex;
+         align-items: center;
+         justify-content: center;
+     }
+     @media (min-width: 576px) { /* Apply max-width on medium screens and up */
+         .modal-dialog {
+             max-width: 500px; /* Max width */
+             margin: 30px auto; /* Center horizontally */
+         }
+          .modal-dialog-centered {
+             min-height: calc(100% - (30px * 2));
+          }
+     }
+
+
+    .modal-header {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .modal-header h5 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+
+    .modal-footer {
+        padding: 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px; /* Space between buttons */
+    }
+
+    /* Form within Modal */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .col-form-label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #555;
+    }
+
+    .form-control { /* Re-styling for inputs within modal */
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    }
+     .form-control:focus {
+         color: #495057;
+         background-color: #fff;
+         border-color: #80bdff;
+         outline: 0;
+         box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, .25);
+     }
+    textarea.form-control {
+        min-height: 100px; /* Larger textarea */
+        resize: vertical;
+    }
+
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: center;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+        border: none;
+        line-height: 1.5;
+    }
+
+    .btn.bg-gradient-primary {
+        background: linear-gradient(to right, #4a71e0, #6f8cd5);
+        color: #fff;
+    }
+    .btn.bg-gradient-primary:hover {
+        opacity: 0.9;
+    }
+
+    .btn.bg-gradient-secondary {
+        background-color: #6c757d;
+        color: #fff;
+    }
+     .btn.bg-gradient-secondary:hover {
+        background-color: #5a6268;
+     }
+
+     /* Modal Close Button */
+     button.close-modal {
+         background: none;
+         border: none;
+         font-size: 1.5rem; /* Larger close icon */
+         line-height: 1;
+         cursor: pointer;
+         color: #888;
+         padding: 0;
+         margin: -5px -5px -5px auto; /* Position close icon */
+     }
+      button.close-modal span {
+          display: block; /* Ensure span takes up space for clicking */
+          padding: 5px;
+      }
+      button.close-modal:hover {
+          color: #555;
+      }
+
+
+    /* Fixed Plugin / Announcement Sidebar */
+    .fixed-plugin {
+        position: fixed;
+        top: 15px; /* Adjusted position */
+        right: 15px; /* Adjusted position */
+        z-index: 990; /* Below modal and sidebar */
+        width: 45px; /* Icon size */
+        height: 45px; /* Icon size */
+        background-color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.34, 1.61, 0.7, 1);
+    }
+
+    .fixed-plugin .fa-bell {
+        color: #333;
+        font-size: 1.4rem; /* Larger bell icon */
+    }
+
+    .fixed-plugin .card {
+        position: fixed;
+        top: 0;
+        right: -320px; /* Hidden by default, allow space for shadow */
+        width: 300px;
+        height: 100%;
+        background-color: #fff;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: right 0.3s ease-in-out;
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+        overflow-y: auto; /* Enable scrolling */
+        z-index: 980; /* Below the toggle button */
+    }
+
+    .fixed-plugin.show .card {
+        right: 0; /* Show when 'show' class is added */
+    }
+
+    .announcement-navbar .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        background-color: #f8f9fa; /* Light header background */
+        position: sticky; /* Sticky header for scrolling */
+        top: 0;
+        z-index: 10;
+    }
+
+    .announcement-navbar .card-header h6 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+
+    .fixed-plugin-close-button {
+        background: none;
+        border: none;
+        font-size: 1.3rem; /* Larger close button */
+        cursor: pointer;
+        color: #888;
+        line-height: 1;
+        padding: 0;
+        margin: 0;
+    }
+
+    .announcement-navbar hr {
+        margin: 0; /* Remove default margin */
+    }
+
+    .announcement-navbar .card-body {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+    }
+     .announcement-navbar .card-body:last-child {
+         border-bottom: none; /* No border on last item */
+     }
+
+
+    .announcement-navbar .d-flex {
+        align-items: flex-start; /* Align items to the top */
+    }
+
+    .announcement-navbar .card-body i {
+        margin-top: 3px; /* Adjust icon alignment */
+        font-size: 1rem;
+        color: #666;
+        margin-right: 10px;
+    }
+     .announcement-navbar p {
+         font-size: 0.8rem;
+         color: #777;
+         margin-top: 5px;
+     }
+
+
+    /* Backdrop for Sidebar and Fixed Plugin (Optional, add if needed) */
+    /* .sidebar-backdrop, .fixed-plugin-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.4);
+        z-index: 995;
+        display: none;
+    }
+    body.sidenav-toggled .sidebar-backdrop,
+    .fixed-plugin.show .fixed-plugin-backdrop {
+        display: block;
+    } */
+
+
+    /* Media Queries for Responsiveness */
+    @media (max-width: 991.98px) { /* Adjusts for small and medium screens */
+        .g-sidenav-show {
+            flex-direction: column; /* Stack sidebar and main content */
+        }
+
+        .sidenav {
+            width: 250px;
+            transform: translateX(-250px); /* Hide sidebar off-screen */
+            box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1); /* Shadow on the right edge */
+        }
+         body.sidenav-toggled .sidenav {
+             transform: translateX(0); /* Show sidebar */
+         }
+
+        .main-content {
+            margin-left: 0; /* No margin when sidebar is hidden */
+            padding: 10px; /* Reduce padding on small screens */
+        }
+
+        .d-xl-none {
+            display: flex; /* Show toggle button */
+            align-items: center;
+            margin-left: 15px;
+        }
+         .navbar .ms-md-auto {
+             margin-left: auto;
+         }
+         .navbar .px-0.mx-4 { /* Adjust navbar margin on small screens */
+            margin: 0 10px !important;
+            padding: 10px !important;
+         }
+         .navbar {
+             top: 10px; /* Adjust sticky position */
+         }
+
+
+        .card.card-body.blur {
+             margin: -60px 10px 10px; /* Adjust margin for smaller screens */
+             padding: 15px;
+        }
+         .avatar.avatar-xl {
+             width: 70px; /* Smaller avatar */
+             height: 70px;
+             margin-right: 15px;
+         }
+         .card-body.blur h5 {
+             font-size: 1rem;
+         }
+          .card-body.blur p {
+              font-size: 0.85rem;
+          }
+
+
+        .nav-wrapper {
+            margin: 10px; /* Adjust margin */
+            padding: 5px;
+        }
+        .nav-pills {
+             flex-direction: column; /* Stack nav pills vertically */
+        }
+        .nav-pills .nav-item {
+             margin: 2px 0; /* Adjust vertical margin */
+        }
+         .nav-pills .btn a {
+             text-align: left; /* Align pill text left */
+         }
+
+        .card {
+            padding: 15px; /* Reduce card padding */
+            margin-bottom: 10px;
+        }
+
+        .card-header {
+            flex-direction: column; /* Stack header elements */
+            align-items: flex-start;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .card-header .input-group {
+            margin-top: 10px;
+            width: 100%; /* Full width search on small screens */
+            max-width: none;
+        }
+
+        .table th, .table td {
+            padding: 8px 10px; /* Reduce table padding */
+            font-size: 0.8rem;
+        }
+        .table th {
+            font-size: 0.65rem; /* Smaller header font */
+        }
+         .table td .d-flex i {
+             margin-right: 5px;
+         }
+          .table td h6 {
+              font-size: 0.8rem;
+          }
+
+
+        .fixed-plugin {
+            top: 10px; /* Adjust position */
+            right: 10px;
+        }
+        .fixed-plugin .card {
+            width: 280px; /* Adjust announcement sidebar width */
+            right: -300px;
+        }
+         .fixed-plugin.show .card {
+             right: 0;
+         }
+         .announcement-navbar .card-header {
+             padding: 10px 15px;
+         }
+          .announcement-navbar .card-body {
+             padding: 10px 15px;
+          }
+           .announcement-navbar h6 {
+               font-size: 1rem;
+           }
+           .announcement-navbar p {
+               font-size: 0.7rem;
+           }
+    }
+  </style>
+</head>
+
+<body class="g-sidenav-show bg-gray-100">
+
+    <hr class="horizontal dark mt-0">
+    <div class="collapse navbar-collapse  w-auto" id="sidenav-collapse-main">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" href="/student_home">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <img src="../public/images/home-black.png" alt="Home icon">
+            </div>
+            <span class="nav-link-text ms-1">Home</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/student_calendar">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <img src="../public/images/calendar-black.png" alt="Calendar icon">
+            </div>
+            <span class="nav-link-text ms-1">Event Calendar</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/student_workspace">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <img src="../public/images/workspace-black.png" alt="Workspace icon">
+            </div>
+            <span class="nav-link-text ms-1">Workspace</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="/student_events">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <img src="../public/images/events-black.png" alt="Events icon">
+            </div>
+            <span class="nav-link-text ms-1">Events</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="/student_groups">
+            <div class="icon icon-shape icon-sm shadow border-radius-md bg-white text-center me-2 d-flex align-items-center justify-content-center">
+              <img src="../public/images/groups-white.png" alt="Groups icon">
+            </div>
+            <span class="nav-link-text ms-1">Groups</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+  <main class="main-content mt-1 border-radius-lg">
+    <nav class="navbar navbar-main navbar-expand-lg px-0 mx-4 shadow-none border-radius-xl" id="navbarBlur"
+      navbar-scroll="true">
+      <div class="container-fluid py-1 px-3">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+            <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Pages</a></li>
+            <li class="breadcrumb-item text-sm text-dark active" aria-current="page"><a
+                href="/student_groups">Groups-list</a></li>
+          </ol>
+          <h6 class="font-weight-bolder mb-0">Groups</h6>
+        </nav>
+        <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
+          <div class="ms-md-auto pe-md-3 d-flex align-items-center">
+             </div>
+          <ul class="navbar-nav justify-content-end">
+            <li class="nav-item d-flex align-items-center">
+              <a href="/student_profile" class="nav-link text-body font-weight-bold px-0">
+                <i class="fa fa-user me-sm-1"></i>
+                <span class="d-sm-inline d-none">UDAY NANDANIYA</span>
+              </a>
+            </li>
+            <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
+              <a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenavToggle">
+                <div class="sidenav-toggler-inner">
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                  <i class="sidenav-toggler-line"></i>
+                </div>
+              </a>
+            </li>
+            <li class="nav-item px-3 d-flex align-items-center fixed-plugin-button-nav">
+              <a href="javascript:;" class="nav-link text-body p-0" title="Announcements">
+                <i class="fa fa-bell cursor-pointer"></i>
+              </a>
+            </li>
+            <li class="nav-item dropdown pe-2 d-flex align-items-center">
+              <a href="/" id="logout-link" class="nav-link text-body p-0" title="Log out">
+                <i class="fa fa-sign-out-alt cursor-pointer"></i>
+              </a>
+            </li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+    <div class="container-fluid py-4">
+      <div class="page-header min-height-300 border-radius-xl mt-1"
+        style="background-image: url('../public/images/curved-images/curved0.jpg'); background-position-y: 50%;">
+        <span class="mask bg-gradient-primary opacity-6"></span>
+      </div>
+      <div class="card card-body blur shadow-blur mx-4 mt-n6">
+        <div class="row gx-4">
+          <div class="col-auto">
+            <div class="avatar avatar-xl position-relative">
+                <img class="profile_img" src="PHOTO.jpg" alt="student dp">
+                <h3>UDAY NANDANIYA</h3>
+            </div>
+          </div>
+          <div class="col-auto my-auto">
+            <div class="h-100">
+
+              <h5 class="mb-1">
+
+              </h5>
+              <p class="mb-0 font-weight-bold text-sm">
+
+              </p>
+ 
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-wrapper position-relative end-0  mt-2 mb-2">
+        <ul class="nav nav-pills nav-fill p-1" role="tablist">
+          <li class="nav-item">
+            <button type="button" class="btn btn-outline-light nav-link mb-0 px-0">
+              <a href="/student_people">People</a>
+            </button>
+          </li>
+    
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header pb-0">
+          <h6>Pending Projects</h6>
+          <div class="input-group mt-4">
+            <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
+            <input type="text" class="form-control" placeholder="Type here project name..." onkeyup="myFunction1()"
+              id="myInput1">
+          </div>
+        </div>
+        <div class="card-body px-0 pb-2">
+          <div class="table-responsive">
+            <table class="table align-items-center mb-0" id="myTable1">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="padding-left:20px;width: 15%; ">Project Title</th>
+                  <th class=" text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2"
+                    style="width: 8%;">Assigned Date</th>
+                  <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="width: 8%;">Deadline</th>
+                  <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="width: 6%;">Points</th>
+                  <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="width: 10%;">Evaluator</th>
+                  <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="width: 3%;"></th>
+                </tr>
+              </thead>
+              <tbody>
+    
+                <tr>
+                  <td>
+                    <div class="d-flex px-2 py-1">
+                      <div>
+                        <i class="fas fa-file-archive"></i>
+                      </div>
+                      <div class="d-flex flex-column justify-content-center">
+                        <h6 class="mb-0 text-sm" style="padding-left: 15px">ADANI UNIVERSITY</h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span class="text-xs font-weight-bold">09/04/2025</span>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span class="text-xs font-weight-bold">09/05/2025</span>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span class="text-xs font-weight-bold">10</span>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span class="text-xs font-weight-bold">RONAK PADMANI</span>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <span
+                        class="badge badge-sm bg-gradient-success open-modal-btn"
+                        data-modal-target=""
+                        data-project-id=""
+                        data-project-name=""
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card mt-4">
+        <div class="card-header pb-0">
+          <h6>Submitted Projects</h6>
+          <div class="input-group mt-4">
+            <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
+            <input type="text" class="form-control" placeholder="Type here project name..." onkeyup="myFunction2()"
+              id="myInput2">
+          </div>
+        </div>
+        <div class="card-body px-0 pb-2">
+          <div class="table-responsive">
+            <table class="table align-items-center mb-0" id="myTable2">
+              <thead>
+                <tr>
+                  <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7"
+                    style="padding-left:20px; width: 10%">Title</th>
+                  <th class="text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 ps-2"
+                    style="width: 10%;">Deadline</th>
+                  <th class="text-uppercase text-center text-secondary text-xxs font-weight-bolder opacity-7 ps-2"
+                    style="width: 10%;">Total Points</th>
+                </tr>
+              </thead>
+              <tbody>
+ 
+                <tr>
+                  <td>
+                    <div class="d-flex px-2">
+                      <div>
+                        <i class="fas fa-file-archive"></i>
+                      </div>
+                      <div class="my-auto">
+                        <h6 class="mb-0 text-sm" style="padding-left: 15px"></h6></h6>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <p class="text-xs font-weight-bold mb-0"></p>
+                  </td>
+                  <td class="align-middle text-center text-sm">
+                    <p class="text-xs font-weight-bold mb-0"></p>
+                  </td>
+                </tr>
+           
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <aside class="control-sidebar control-sidebar-dark">
+        </aside>
+      </div>
+    <div class="modal fade" id="exampleModalMessage" tabindex="-1" role="dialog"
+        aria-labelledby="exampleModalMessageTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Submit project</h5>
+                    <button type="button" class="close-modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="/auth/student_submit_project" method="POST" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="modal-project-name" class="col-form-label">Project Title</label>
+                            <input type="text" class="form-control" name="name" id="modal-project-name" readonly> </div>
+                        <div class="form-group">
+                            <label for="project_desc" class="col-form-label">Comments/Description</label>
+                            <textarea class="form-control" placeholder="Type here .." id="project_desc" name="project_desc"></textarea> </div>
+                        <div class="form-group">
+                            <input type="hidden" class="form-control" name="p_id" id="modal-project-id">
+                        </div>
+                        <div class="form-group">
+                             <label for="myFile" class="col-form-label">Upload File</label> <input type="file" class="form-control" id="myFile" name="filename" accept="*"> </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn bg-gradient-primary">Submit project</button>
+                            <button type="button" class="btn bg-gradient-secondary close-modal">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed-plugin">
+       <div class="fixed-plugin-button-nav">
+             <i class="fa fa-bell cursor-pointer"></i>
+        </div>
+        <div class="card shadow-lg">
+        <div class="announcement-navbar">
+          <div class="card-header pb-0 pt-3">
+            <h6>Recent Updates</h6>
+            <div class="float-end mt-4"></div> <button class="btn btn-link text-dark p-0 fixed-plugin-close-button">
+              <i class="fa fa-times"></i>
+            </button>
+          </div>
+          <hr class="horizontal dark my-1">
+
+          <div class="card-body p-3">
+            <div class="d-flex py-1">
+              <div class="my-auto">
+                <i class="fas fa-envelope-open-text me-3"></i>
+              </div>
+              <div class="d-flex flex-column justify-content-center">
+                <h6 class="text-sm font-weight-normal mb-1">
+                  <span class="font-weight-bold"></span>
+                  <br>
+                
+                </h6>
+                <p class="text-xs text-secondary mb-0">
+                  <i class="fa fa-clock me-1"></i>
+              
+                </p>
+              </div>
+            </div>
+          </div>
+      
+        </div>
+      </div>
+    </div>
+    </main>
+
+
+  <script>
+      // Add the class to body when sidebar is toggled for styling (optional)
+      const body = document.body;
+
+      // Logout functionality
+      document.getElementById('logout-link').addEventListener('click', function(event) {
+          event.preventDefault(); // Prevent default link behavior
+          // Add any necessary logout actions here (e.g., clearing session/local storage)
+          window.location.href = '/login index.html'; // Redirect to the login page
+      });
+
+      // Sidebar toggle functionality for small screens
+      const sidenav = document.getElementById('sidenav-main');
+      const sidenavToggler = document.getElementById('iconNavbarSidenavToggle'); // Use the new ID
+      const sidenavCloseButton = document.getElementById('iconSidenavClose'); // Use the new ID
+
+
+      if (sidenavToggler && sidenav) {
+        sidenavToggler.addEventListener('click', function() {
+          sidenav.classList.toggle('show');
+          body.classList.toggle('sidenav-toggled'); // Toggle class on body
+          // Handle body scroll
+          if (sidenav.classList.contains('show')) {
+            body.style.overflow = 'hidden'; // Prevent scroll when sidebar is open
+             // Optional: Add a backdrop here
+          } else {
+            body.style.overflow = ''; // Restore scroll
+             // Optional: Remove backdrop
+          }
+        });
+      }
+
+      // Close sidebar using the close button inside
+       if (sidenavCloseButton && sidenav) {
+           sidenavCloseButton.addEventListener('click', function() {
+              sidenav.classList.remove('show');
+              body.classList.remove('sidenav-toggled');
+              body.style.overflow = ''; // Restore scroll
+              // Optional: Remove backdrop
+           });
+       }
+
+
+      // Fixed Plugin (Announcement Sidebar) toggle functionality
+      const fixedPlugin = document.querySelector('.fixed-plugin');
+      const fixedPluginButton = document.querySelector('.fixed-plugin-button-nav');
+      const fixedPluginCloseButton = document.querySelector('.fixed-plugin-close-button');
+
+      if (fixedPlugin && fixedPluginButton && fixedPluginCloseButton) {
+        fixedPluginButton.addEventListener('click', function() {
+          fixedPlugin.classList.add('show');
+          body.style.overflow = 'hidden'; // Prevent body scroll when announcement is open
+          // Optional: Add a backdrop here
+        });
+
+        fixedPluginCloseButton.addEventListener('click', function() {
+          fixedPlugin.classList.remove('show');
+          body.style.overflow = ''; // Restore body scroll
+           // Optional: Remove backdrop
+        });
+
+        // Close when clicking outside the card, but within fixed-plugin area
+        fixedPlugin.addEventListener('click', function(event) {
+             // Check if click is directly on the fixed-plugin div (the area outside the card)
+             // and not on the card itself or its children
+             const card = fixedPlugin.querySelector('.card');
+             if (event.target === fixedPlugin || (card && !card.contains(event.target))) {
+                 fixedPlugin.classList.remove('show');
+                 body.style.overflow = ''; // Restore body scroll
+                 // Optional: Remove backdrop
+             }
+         });
+      }
+
+
+      // Basic Modal functionality
+      // We will use a single modal and populate it based on the clicked button
+      const openModalButtons = document.querySelectorAll('.open-modal-btn'); // Use the new class
+      const closeModalButtons = document.querySelectorAll('.close-modal');
+      const modal = document.getElementById('exampleModalMessage'); // Get the single modal element
+
+      // Get modal form elements to populate
+      const modalProjectNameInput = document.getElementById('modal-project-name');
+      const modalProjectIdInput = document.getElementById('modal-project-id');
+
+
+      // Function to open the modal and populate its fields
+      function openModal(projectId, projectName) {
+          if (modal == null) return;
+
+          // Populate the modal fields
+          if(modalProjectIdInput) modalProjectIdInput.value = projectId;
+          if(modalProjectNameInput) modalProjectNameInput.value = projectName;
+
+          // Show the modal
+          modal.classList.add('show');
+          // Add backdrop (simple example - ideally create/manage a backdrop element)
+          // For now, just prevent body scroll and add a semi-transparent background via CSS
+           body.style.overflow = 'hidden'; // Prevent body scroll
+      }
+
+      // Function to close the modal
+      function closeModal() {
+          if (modal == null) return;
+          modal.classList.remove('show'); // Hide the modal
+          body.style.overflow = ''; // Restore body scroll
+           // Optional: Remove backdrop
+      }
+
+      // Add event listeners to buttons that open the modal
+      openModalButtons.forEach(button => {
+          button.addEventListener('click', () => {
+              const projectId = button.dataset.projectId; // Get project ID from data attribute
+              const projectName = button.dataset.projectName; // Get project name from data attribute
+
+              openModal(projectId, projectName); // Open modal and pass data
+          });
+      });
+
+       // Add event listeners to close buttons
+       closeModalButtons.forEach(button => {
+           button.addEventListener('click', () => {
+               closeModal(); // Close the modal
+           });
+       });
+
+       // Close modal when clicking outside the modal content (on the backdrop effect)
+       if (modal) {
+           modal.addEventListener('click', (event) => {
+               // Check if the click was directly on the modal div (the backdrop area)
+               // and not inside the modal-content
+               if (event.target === modal) {
+                   closeModal();
+               }
+           });
+       }
+
+
+      // Keep existing search functions (assuming they work with pure JS)
+      function myFunction1() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("myInput1");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("myTable1");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+          // Target the Project Title cell (first td)
+          td = tr[i].getElementsByTagName("td")[0];
+          if (td) {
+            // Get text from the h6 inside the d-flex div
+            const h6Element = td.querySelector('h6');
+            txtValue = h6Element ? (h6Element.textContent || h6Element.innerText) : '';
+
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display = "none";
+            }
+          }
+        }
+      }
+
+      function myFunction2() {
+        var input, filter, table, tr, td, i, txtValue;
+        input = document.getElementById("myInput2");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("myTable2");
+        tr = table.getElementsByTagName("tr");
+        for (i = 0; i < tr.length; i++) {
+           // Target the Title cell (first td)
+          td = tr[i].getElementsByTagName("td")[0];
+          if (td) {
+            // Get text from the h6 inside the d-flex div
+            const h6Element = td.querySelector('h6');
+            txtValue = h6Element ? (h6Element.textContent || h6Element.innerText) : '';
+
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+              tr[i].style.display = "";
+            } else {
+              tr[i].style.display = "none";
+            }
+          }
+        }
+      }
+
+       // newProject function is called on form submission (type="submit")
+       // If you need custom JS logic before or after submission, add it here.
+       // Otherwise, the default form submission will handle the POST request.
+       // function newProject(event) {
+       //     // Example: Prevent default submission and use fetch API
+       //     // event.preventDefault();
+       //     // const form = event.target;
+       //     // const formData = new FormData(form);
+       //     // fetch(form.action, { method: form.method, body: formData })
+       //     //     .then(response => response.json())
+       //     //     .then(data => { console.log('Success:', data); closeModal(); })
+       //     //     .catch((error) => { console.error('Error:', error); });
+       // }
+
+
+  </script>
+</body>
+
+</html>

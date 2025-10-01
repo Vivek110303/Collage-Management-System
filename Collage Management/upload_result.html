@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!DOCTYPE html>
+<html lang="en"> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="upload_result.css">
+    <title>College Examination Result Upload</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: white;
+        }
+        .container {
+            width: 50%;
+            background: transparent;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: auto;
+        }
+        input, select, button {
+            width: 95%;
+            margin: 10px 0;
+            background-color: transparent;
+            padding: 10px;
+            font-style: i class="fas fa-centercode    ";
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: transparent;
+        }
+    </style>
+    <script>
+        function calculateAverage() {
+            let subjects = document.getElementsByName('marks[]');
+            let total = 0;
+            let count = 0;
+            
+            for (let i = 0; i < subjects.length; i++) {
+                if (subjects[i].value) {
+                    total += parseFloat(subjects[i].value);
+                    count++;
+                }
+            }
+            
+            let average = count > 0 ? (total / count).toFixed(2) : 0;
+            document.getElementById('average_marks').value = average;
+        }
+        
+        function saveResult() {
+            let studentName = document.getElementById('student_name').value;
+            let rollNumber = document.getElementById('roll_number').value;
+            let subjects = document.getElementsByName('marks[]');
+            let subjectData = [];
+            
+            for (let i = 0; i < subjects.length; i++) {
+                subjectData.push({
+                    subject: subjects[i].previousSibling.textContent.trim(),
+                    marks: subjects[i].value
+                });
+            }
+            
+            let averageMarks = document.getElementById('average_marks').value;
+            let resultPDF = document.getElementById('result_pdf').files[0];
+            
+            let resultData = {
+                studentName: studentName,
+                rollNumber: rollNumber,
+                subjects: subjectData,
+                averageMarks: averageMarks,
+                resultPDF: resultPDF ? URL.createObjectURL(resultPDF) : ''
+            };
+            
+            localStorage.setItem('studentResult', JSON.stringify(resultData));
+            window.location.href = 'student_result.html';
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>College Examination Result Upload</h2>
+        <form onsubmit="saveResult(); return false;">
+            <label for="student_name">Student Name:</label>
+            <input type="text" id="student_name" name="student_name" required>
+            
+            <label for="roll_number">Roll Number:</label>
+            <input type="text" id="roll_number" name="roll_number" required>
+            
+            <h3>Subjects and Marks</h3>
+            <div id="subjects_container">
+                <label>OOP: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>JAVA: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>PYTHON: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>DMGT: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>DBMS: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>ML: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>DCN: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>CS: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>AI: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+                <label>SQL: <input type="number" name="marks[]" oninput="calculateAverage()" required></label>
+            </div>
+            
+            <label for="average_marks">Average Marks:</label>
+            <input type="text" id="average_marks" name="average_marks" readonly>
+            
+            <label for="result_pdf">Upload Result PDF:</label>
+            <input type="file" id="result_pdf" name="result_pdf" accept="application/pdf" required>
+            
+            <button type="submit">Upload Result</button>
+        </form>
+    </div>
+    
+    <script src="upload_result.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Assignment Upload</title>
+    <link rel="stylesheet" href="Upload_assignment.css">
+    <script>
+        // Function to handle file upload and data storage
+        function handleFileUpload() {
+            const studentName = document.getElementById('studentName').value;
+            const pdfFile = document.getElementById('pdfFile').files[0];
+
+            if (!studentName || !pdfFile) {
+                alert('Please enter student name and select a file.');
+                return;
+            }
+
+            if (pdfFile.type !== 'application/pdf') {
+                alert('Invalid file type. Please upload a PDF file.');
+                return;
+            }
+
+            // Create a FormData object to send the file
+            const formData = new FormData();
+            formData.append('studentName', studentName);  // Correct key: 'studentName'
+            formData.append('pdfFile', pdfFile);      // Correct key: 'pdfFile'
+
+            // Use fetch to send the data to check_assignment.html
+            fetch('Check_assignment.html', {
+                method: 'POST',
+                body: formData,
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Assignment uploaded successfully!');
+                } else {
+                    return response.text().then(text => {  // Get error message
+                        throw new Error('Failed to upload assignment: ' + text);
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert(error.message); // Show the error message to the user
+            });
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Faculty Assignment Upload</h1>
+    </header>
+    <main>
+        <section id="upload-form">
+            <h2>Upload Assignment</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter Student Name" required>
+
+                <label for="pdfFile">Select PDF File:</label>
+                <input type="file" id="pdfFile" name="pdfFile" accept="application/pdf" required>
+
+                <button type="button" onclick="handleFileUpload()">Upload Assignment</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

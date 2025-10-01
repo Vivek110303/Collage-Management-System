@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="student Style.css">
+    <meta name="author" content="Codeconvey" />
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap" rel="stylesheet"><link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css'>
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css'>
+</head>
+
+<body>
+<header>
+     <section class="home">
+        <div class="form_container">
+            <i class="uil uil-times form_close"></i>
+    <ul>
+        <a href="#"><li id="logo">ADANI UNIVERSITY</li></a>
+        <li>Student Page</li>
+        <a href="#" id="logout-link">Logout</a>
+    </ul>
+</header>
+
+<div class="nav_wrapper clearfix">
+    <nav>
+        <div class="dropdown">
+            <button class="dropbutton">Menu
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropmenu">
+                <a href="./Student_information.html">Student information</a>
+                <a href="./Upload_assignment.html">Upload Assignment</a>
+                <a href="./mark_assignment.html">Mark Assignment</a>
+                <a href="./View_Result.html">View Result</a>
+                <a href="./Study_material.html">Study material</a>
+            </div>
+        </div>
+
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <div class="dropdown">
+            <button class="dropbutton">Departments
+                <i class="fa fa-caret-down"></i>
+            </button>
+            <div class="dropmenu">
+                <a href="#">Computer</a>
+                <a href="#">ICT</a>
+                <a href="#">Civil</a>
+                <a href="#">Electrical</a>
+                <a href="#">Electronics</a>
+            </div>
+        </div>
+
+        <a href="#">Contact Us</a>
+    </nav>
+</div>
+
+    
+   <header class="ScriptHeader">
+        <div class="rt-container">
+            <div class="col-rt-12">
+                <div class="rt-heading">
+
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section>
+
+        <div class="rt-container">
+              <div class="col-rt-12">
+                  <div class="Scriptcontent">
+                  
+    <div class="student-profile py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="card shadow-sm">
+              <div class="card-header bg-transparent text-center">
+                <img class="profile_img" src="PHOTO.jpg" alt="student dp">  
+                <h3>Uday Nandaniya</h3>
+              </div>
+              <div class="card-body">
+                <p class="mb-0"><strong class="pr-1">Student ID:</strong>321000001</p>
+                <p class="mb-0"><strong class="pr-1">Class:</strong>ICT</p>
+                <p class="mb-0"><strong class="pr-1">Section:</strong>A</p>
+              </div>
+            </div>
+          </div>
+       
+          <div class="col-lg-8">
+            <div class="card shadow-sm">
+              <div class="card-header bg-transparent border-0">
+                <h3 class="mb-0"><i class="far fa-clone pr-1"></i>General Information</h3>
+              </div>
+              <div class="card-body pt-0">
+                <table class="table table-bordered">
+                  <tr>
+                    <th width="30%">Roll</th>
+                    <td width="2%">:</td>
+                    <td>44</td>
+                  </tr>
+                  <tr>
+                    <th width="30%">Academic Year	</th>
+                    <td width="2%">:</td>
+                    <td>2020</td>
+                  </tr>
+                  <tr>
+                    <th width="30%">Gender</th>
+                    <td width="2%">:</td>
+                    <td>female</td>
+                  </tr>
+                  <tr>
+                    <th width="30%">Religion</th>
+                    <td width="2%">:</td>
+                    <td>Group</td>
+                  </tr>
+                  <tr>
+                    <th width="30%">blood</th>
+                    <td width="2%">:</td>
+                    <td>B+</td>
+                  </tr>
+                
+                
+
+                </table>
+              </div>
+            </div>
+              <div style="height: 26px"></div>
+            <div class="card shadow-sm">
+              <div class="card-header bg-transparent border-0">
+                <h3 class="mb-0"><i class="far fa-clone pr-1"></i>Other Information</h3>
+              </div>
+              <div class="card-body pt-0">
+              </div>
+              <p>uday from loej mangrol. his studying in adani university in ict</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+            </div>
+        </div>
+    </section>
+
+
+<script src="student script.js"></script>
+<script>
+  // Add this script block for logout functionality
+  document.getElementById('logout-link').addEventListener('click', function(event) {
+      event.preventDefault(); // Prevent the default anchor link behavior
+      // Perform any necessary logout actions (e.g., clearing session/local storage)
+      // Redirect to the login page
+      window.location.href = 'login index.html'; // Redirect to the login page
+  });
+</script>
+</body>
+</html>

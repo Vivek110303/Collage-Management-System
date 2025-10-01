@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+    <link rel="stylesheet" href="View_Result.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Result</h2>
+        <p><strong>Student Name:</strong> <span id="student_name"></span></p>
+        <p><strong>Roll Number:</strong> <span id="roll_number"></span></p>
+
+        <h3>Marks Obtained</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+            <tbody id="marks_table">
+                <!-- Dynamic data will be inserted here -->
+            </tbody>
+        </table>
+
+        <p><strong>Average Marks:</strong> <span id="average_marks"></span></p>
+
+        <div class="pdf-button">
+            <a id="pdf_link" href="#" target="_blank">Open PDF Result</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let resultData = JSON.parse(localStorage.getItem('studentResult'));
+
+            if (resultData) {
+                document.getElementById('student_name').textContent = resultData.studentName;
+                document.getElementById('roll_number').textContent = resultData.rollNumber;
+                document.getElementById('average_marks').textContent = resultData.averageMarks;
+
+                let marksTable = document.getElementById('marks_table');
+                resultData.subjects.forEach(subject => {
+                    let row = document.createElement('tr');
+                    row.innerHTML = `<td>${subject.subject}</td><td>${subject.marks}</td>`;
+                    marksTable.appendChild(row);
+                });
+
+                if (resultData.resultPDF) {
+                    document.getElementById('pdf_link').href = resultData.resultPDF;
+                } else {
+                    document.getElementById('pdf_link').textContent = "No PDF Uploaded";
+                    document.getElementById('pdf_link').removeAttribute('href');
+                }
+            } else {
+                document.body.innerHTML = "<h2>No Result Found</h2>";
+            }
+        });
+    </script>
+
+</body>
+</html>
